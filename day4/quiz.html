@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Day 4 — Requirements Analysis Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-orange-100 to-amber-100 min-h-screen flex flex-col items-center justify-start p-6">
+
+<!-- NAVBAR -->
+<nav class="bg-white shadow w-full fixed top-0 left-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold text-orange-600">
+      Day 4 — Requirements Analysis Quiz
+    </h1>
+    <div class="flex items-center space-x-4">
+      <a href="index.html"
+         class="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition">
+        ← Back
+      </a>
+      <span id="currentTime" class="text-gray-600 font-semibold"></span>
+    </div>
+  </div>
+</nav>
+
+<!-- SPACER -->
+<div class="h-24"></div>
+
+<!-- QUIZ CONTAINER -->
+<div class="bg-white w-full max-w-4xl rounded-2xl shadow-xl p-10">
+
+  <h1 class="text-4xl font-extrabold text-center text-orange-700 mb-10">
+    Requirements Analysis Quiz (1–10)
+  </h1>
+
+  <!-- QUIZ BOX -->
+  <div id="quizBox" class="text-center">
+    <p class="text-xl font-semibold text-orange-600 mb-4">
+      ⏱ Time Left: <span id="timer">60</span>s
+    </p>
+
+    <h2 id="question" class="text-3xl font-bold mb-8"></h2>
+    <div id="options" class="space-y-5 text-2xl"></div>
+
+    <button onclick="nextQuestion()"
+      class="mt-10 px-10 py-4 bg-orange-600 text-white text-2xl rounded-xl hover:bg-orange-700 transition">
+      Next →
+    </button>
+  </div>
+
+  <!-- PASSWORD BOX -->
+  <div id="passwordBox" class="hidden text-center mt-10">
+    <h2 class="text-3xl font-bold mb-6 text-orange-700">
+      Enter Password to Show Answers
+    </h2>
+
+    <input id="password" type="password" placeholder="Enter password"
+      class="border-2 border-orange-400 p-4 text-2xl rounded-lg text-center">
+
+    <br><br>
+
+    <button onclick="checkPassword()"
+      class="px-10 py-4 bg-orange-600 text-white text-2xl rounded-xl hover:bg-orange-700 transition">
+      Show Answers
+    </button>
+
+    <p id="error" class="text-red-600 mt-4 text-xl"></p>
+  </div>
+
+  <!-- ANSWER KEY -->
+  <div id="answerKey" class="hidden mt-10 text-left">
+    <h2 class="text-4xl font-bold mb-8 text-center text-orange-700">
+      ✅ Answer Key
+    </h2>
+    <ul class="text-2xl space-y-4">
+      <li>1. Purpose of requirement analysis? → <b>B. Identify and document stakeholder needs</b></li>
+      <li>2. Functional requirements describe? → <b>C. What the system should do</b></li>
+      <li>3. Non-functional requirements focus on? → <b>B. Performance and quality attributes</b></li>
+      <li>4. First step in requirement analysis? → <b>A. Identify stakeholders</b></li>
+      <li>5. Which helps prioritize requirements? → <b>D. Analyze & prioritize</b></li>
+      <li>6. What is a use case? → <b>C. Description of user interaction</b></li>
+      <li>7. DFD shows? → <b>B. Data flow in a system</b></li>
+      <li>8. RTM ensures? → <b>A. All requirements are tested</b></li>
+      <li>9. Common challenge? → <b>D. Ambiguous requirements</b></li>
+      <li>10. Best practice? → <b>B. Involve stakeholders early</b></li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+// NAVBAR CLOCK
+function updateTime() {
+  const now = new Date();
+  document.getElementById("currentTime").innerText = now.toLocaleTimeString();
+}
+setInterval(updateTime, 1000);
+updateTime();
+
+// QUIZ DATA
+let current = 0;
+let timeLeft = 60;
+let timerInterval;
+
+const questions = [
+  { q:"1. What is the main purpose of requirement analysis?",
+    o:["A. Write code","B. Identify and document stakeholder needs","C. Test software","D. Deploy systems"] },
+
+  { q:"2. Functional requirements describe:",
+    o:["A. System speed","B. Security rules","C. What the system should do","D. Hardware needs"] },
+
+  { q:"3. Non-functional requirements focus on:",
+    o:["A. Features","B. Performance and quality attributes","C. UI colors","D. User roles"] },
+
+  { q:"4. What is the first step in requirement analysis?",
+    o:["A. Identify stakeholders","B. Write test cases","C. Code features","D. Deploy system"] },
+
+  { q:"5. Which step decides what is essential first?",
+    o:["A. Validation","B. Documentation","C. Gathering","D. Analyze & prioritize"] },
+
+  { q:"6. What is a use case?",
+    o:["A. Database table","B. Test script","C. Description of user interaction","D. UML class"] },
+
+  { q:"7. What does a Data Flow Diagram show?",
+    o:["A. UI design","B. Data flow in a system","C. Database schema","D. User stories"] },
+
+  { q:"8. What does RTM ensure?",
+    o:["A. All requirements are tested","B. Fast deployment","C. Better UI","D. Less coding"] },
+
+  { q:"9. Which is a common challenge?",
+    o:["A. Too much testing","B. Clear requirements","C. Stable scope","D. Ambiguous requirements"] },
+
+  { q:"10. Which is a best practice?",
+    o:["A. Ignore feedback","B. Involve stakeholders early","C. Skip documentation","D. Code first"] }
+];
+
+// LOAD QUESTION
+function loadQuestion(){
+  clearInterval(timerInterval);
+  timeLeft = 60;
+  document.getElementById("timer").innerText = timeLeft;
+
+  document.getElementById("question").innerText = questions[current].q;
+
+  let optionsHTML = "";
+  questions[current].o.forEach(option => {
+    optionsHTML += `<div class="bg-orange-100 p-4 rounded-xl">${option}</div>`;
+  });
+
+  document.getElementById("options").innerHTML = optionsHTML;
+  startTimer();
+}
+
+// TIMER
+function startTimer() {
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    document.getElementById("timer").innerText = timeLeft;
+
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      nextQuestion();
+    }
+  }, 1000);
+}
+
+// NEXT QUESTION
+function nextQuestion(){
+  clearInterval(timerInterval);
+  current++;
+
+  if(current < questions.length){
+    loadQuestion();
+  } else {
+    document.getElementById("quizBox").classList.add("hidden");
+    document.getElementById("passwordBox").classList.remove("hidden");
+  }
+}
+
+// PASSWORD CHECK
+function checkPassword() {
+  const pass = document.getElementById("password").value;
+  if(pass === "REQUIREMENTS") {
+    document.getElementById("passwordBox").classList.add("hidden");
+    document.getElementById("answerKey").classList.remove("hidden");
+  } else {
+    document.getElementById("error").innerText = "❌ Incorrect Password!";
+  }
+}
+
+// START QUIZ
+loadQuestion();
+</script>
+
+</body>
+</html>
