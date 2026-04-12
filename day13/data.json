@@ -1,0 +1,9 @@
+{
+  "status": true,
+  "message": "User list loaded successfully",
+  "users": [
+    {"id": 1, "name": "John Doe", "email": "john@mail.com"},
+    {"id": 2, "name": "Jane Smith", "email": "jane@mail.com"},
+    {"id": 3, "name": "Michael Brown", "email": "mike@mail.com"}
+  ]
+}

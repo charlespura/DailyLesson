@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Sample</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+        .container {
+  display: flex;
+  gap: 10px;
+}
+
+.box {
+  flex: 1;
+  padding: 20px;
+  background: lightgray;
+  text-align: center;
+}
+
+p {
+    text-align: center;
+     
+}
+
+h1 {
+    text-align: centers;
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+} 
+  
+  
+ @media (max-width: 600px) {
+  p {
+    font-size: 14px;
+  }
+    h1 {
+    font-size: 14px;
+  }
+} 
+    </style>
+  <div class="container">
+    <div class="box">Content 1</div>
+    <div class="box">Content 2</div>
+    <div class="box">Content 3</div>
+     <p> Example responsive text....................mmmmn..........................</p>
+    <h1>example responsive header ...........................................................</h1>
+  </div>
+</body>
+</html> 
