@@ -30,6 +30,7 @@ if(isset($_POST['save'])){
 <head>
 <title>Add Product</title>
 
+
 <style>
 body{
     background:#f5f5f5;
