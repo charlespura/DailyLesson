@@ -1,0 +1,80 @@
+import type { Accent } from './types'
+
+/** Static class strings so Tailwind can see every class at build time. */
+export const accents: Record<
+  Accent,
+  { text: string; bg: string; soft: string; ring: string; gradient: string; border: string; button: string }
+> = {
+  indigo: {
+    text: 'text-indigo-600 dark:text-indigo-400',
+    bg: 'bg-indigo-600',
+    soft: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300',
+    ring: 'focus-visible:ring-indigo-500',
+    gradient: 'from-indigo-500 to-blue-500',
+    border: 'border-indigo-500',
+    button: 'bg-indigo-600 hover:bg-indigo-700 text-white',
+  },
+  emerald: {
+    text: 'text-emerald-600 dark:text-emerald-400',
+    bg: 'bg-emerald-600',
+    soft: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
+    ring: 'focus-visible:ring-emerald-500',
+    gradient: 'from-emerald-500 to-teal-500',
+    border: 'border-emerald-500',
+    button: 'bg-emerald-600 hover:bg-emerald-700 text-white',
+  },
+  violet: {
+    text: 'text-violet-600 dark:text-violet-400',
+    bg: 'bg-violet-600',
+    soft: 'bg-violet-50 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300',
+    ring: 'focus-visible:ring-violet-500',
+    gradient: 'from-violet-500 to-fuchsia-500',
+    border: 'border-violet-500',
+    button: 'bg-violet-600 hover:bg-violet-700 text-white',
+  },
+  orange: {
+    text: 'text-orange-600 dark:text-orange-400',
+    bg: 'bg-orange-500',
+    soft: 'bg-orange-50 text-orange-700 dark:bg-orange-500/10 dark:text-orange-300',
+    ring: 'focus-visible:ring-orange-500',
+    gradient: 'from-orange-500 to-amber-500',
+    border: 'border-orange-500',
+    button: 'bg-orange-600 hover:bg-orange-700 text-white',
+  },
+  pink: {
+    text: 'text-pink-600 dark:text-pink-400',
+    bg: 'bg-pink-600',
+    soft: 'bg-pink-50 text-pink-700 dark:bg-pink-500/10 dark:text-pink-300',
+    ring: 'focus-visible:ring-pink-500',
+    gradient: 'from-pink-500 to-rose-500',
+    border: 'border-pink-500',
+    button: 'bg-pink-600 hover:bg-pink-700 text-white',
+  },
+  sky: {
+    text: 'text-sky-600 dark:text-sky-400',
+    bg: 'bg-sky-600',
+    soft: 'bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300',
+    ring: 'focus-visible:ring-sky-500',
+    gradient: 'from-sky-500 to-cyan-500',
+    border: 'border-sky-500',
+    button: 'bg-sky-600 hover:bg-sky-700 text-white',
+  },
+  teal: {
+    text: 'text-teal-600 dark:text-teal-400',
+    bg: 'bg-teal-600',
+    soft: 'bg-teal-50 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300',
+    ring: 'focus-visible:ring-teal-500',
+    gradient: 'from-teal-500 to-emerald-500',
+    border: 'border-teal-500',
+    button: 'bg-teal-600 hover:bg-teal-700 text-white',
+  },
+  rose: {
+    text: 'text-rose-600 dark:text-rose-400',
+    bg: 'bg-rose-600',
+    soft: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300',
+    ring: 'focus-visible:ring-rose-500',
+    gradient: 'from-rose-500 to-orange-500',
+    border: 'border-rose-500',
+    button: 'bg-rose-600 hover:bg-rose-700 text-white',
+  },
+}
